@@ -18,6 +18,24 @@ docker run --rm -p 8080:8080 -e GEMINI_API_KEY \
   -v "$PWD":/workspace -w /workspace maven:3.9-eclipse-temurin-21 mvn spring-boot:run
 ```
 
+### Console BootUI (développement uniquement)
+
+BootUI est une console de diagnostic de l'application, **distincte du chat**. Le profil Maven `dev` ajoute le starter BootUI et active le profil Spring `dev` :
+
+```bash
+mvn -Pdev spring-boot:run
+```
+
+Ouvrir `http://localhost:8080/bootui` pour BootUI ; le chat reste sur `http://localhost:8080/`. Sans Java local :
+
+```bash
+docker run --rm -p 127.0.0.1:8080:8080 -e GEMINI_API_KEY \
+  -e BOOTUI_TRUST_CONTAINER_GATEWAY=AUTO \
+  -v "$PWD":/workspace -w /workspace maven:3.9-eclipse-temurin-21 mvn -Pdev spring-boot:run
+```
+
+Sans `-Pdev`, BootUI n'est pas ajouté à l'application. Garder cette console locale ; ne pas l'activer sur un déploiement public. Une clé Gemini n'est nécessaire que pour utiliser le chat.
+
 Pour les tests : `mvn test` ou `docker run --rm -v "$PWD":/workspace -w /workspace maven:3.9-eclipse-temurin-21 mvn test`.
 
 ## API

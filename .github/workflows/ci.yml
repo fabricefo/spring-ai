@@ -11,6 +11,7 @@ jobs:
           java-version: '21'
           cache: maven
       - run: mvn -B test
+      - run: mvn -B -Pdev -Dspring.profiles.active=dev test
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
