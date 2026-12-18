@@ -3,7 +3,9 @@ const form = document.querySelector('#chat-form');
 const input = document.querySelector('#message');
 const status = document.querySelector('#status');
 const send = form.querySelector('button');
+const newChat = document.querySelector('#new-chat');
 let conversationId = sessionStorage.getItem('spring-ai-conversation');
+let conversationGeneration = 0;
 
 function showMessage(role, text) {
   const bubble = document.createElement('div');
@@ -48,6 +50,8 @@ form.addEventListener('submit', async event => {
   if (!message) return;
   status.textContent = '';
   send.disabled = true;
+  newChat.disabled = true;
+  const requestGeneration = conversationGeneration;
   showMessage('user', message);
   input.value = '';
   try {
@@ -56,19 +60,22 @@ form.addEventListener('submit', async event => {
       body: JSON.stringify({message, conversationId})
     });
     const data = await response.json();
+    if (requestGeneration !== conversationGeneration) return;
     if (!response.ok) throw new Error(data.error || 'Erreur du serveur.');
     conversationId = data.conversationId;
     sessionStorage.setItem('spring-ai-conversation', conversationId);
     showMessage('assistant', data.reply);
   } catch (error) {
-    status.textContent = error.message;
+    if (requestGeneration === conversationGeneration) status.textContent = error.message;
   } finally {
     send.disabled = false;
+    newChat.disabled = false;
     input.focus();
   }
 });
 
-document.querySelector('#new-chat').addEventListener('click', () => {
+newChat.addEventListener('click', () => {
+  conversationGeneration++;
   conversationId = null;
   sessionStorage.removeItem('spring-ai-conversation');
   messages.replaceChildren();
