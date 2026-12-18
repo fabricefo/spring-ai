@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spring AI — Démonstration</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><h1>Spring AI · Démonstration</h1><p>Un agent, deux outils, deux compétences.</p></header>
+  <div class="layout">
+    <main aria-label="Conversation">
+      <div id="messages" class="messages" role="log" aria-live="polite">
+        <p class="welcome">Demandez une explication, une comparaison ou une définition du glossaire.</p>
+      </div>
+      <form id="chat-form">
+        <label for="message">Votre message</label>
+        <div class="composer"><textarea id="message" maxlength="4000" rows="2" required placeholder="Explique-moi le RAG…"></textarea><button type="submit">Envoyer</button></div>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <aside aria-label="Configuration de l'agent">
+      <h2>Configuration réelle</h2>
+      <p id="availability">Chargement…</p>
+      <h3>Compétences</h3><ul id="skills"></ul>
+      <h3>Outils</h3><ul id="tools"></ul>
+      <h3>Mémoire</h3><p id="memory"></p>
+      <button id="new-chat" type="button">Nouvelle conversation</button>
+    </aside>
+  </div>
+</body>
+</html>
