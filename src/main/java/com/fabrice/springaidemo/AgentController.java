@@ -27,7 +27,7 @@ public class AgentController {
 
     @GetMapping("/agent")
     public Map<String, Object> agent() {
-        return Map.of("name", catalog.name(), "skills", catalog.skills(), "tools", catalog.tools(),
+        return Map.of("name", catalog.name(), "model", catalog.model(), "skills", catalog.skills(), "tools", catalog.tools(),
             "memory", catalog.memory(), "modelAvailable", service.isConfigured());
     }
 

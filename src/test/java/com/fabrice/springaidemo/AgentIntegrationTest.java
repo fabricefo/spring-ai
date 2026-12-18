@@ -36,6 +36,7 @@ class AgentIntegrationTest {
             .andExpect(jsonPath("$.skills", hasSize(2)))
             .andExpect(jsonPath("$.skills[0].name", is(registeredSkills.get(0).name())))
             .andExpect(jsonPath("$.tools", hasSize(2)))
+            .andExpect(jsonPath("$.model", is("gemini-2.5-flash")))
             .andExpect(jsonPath("$.modelAvailable", is(false)))
             .andExpect(jsonPath("$.apiKey").doesNotExist());
     }
@@ -45,7 +46,7 @@ class AgentIntegrationTest {
         mvc.perform(post("/api/chat").contentType(MediaType.APPLICATION_JSON)
             .content("{\"message\":\"Bonjour\"}"))
             .andExpect(status().isServiceUnavailable())
-            .andExpect(jsonPath("$.error", is("Définissez OPENAI_API_KEY pour activer le chat.")));
+            .andExpect(jsonPath("$.error", is("Définissez GEMINI_API_KEY pour activer le chat.")));
     }
 
     @Test

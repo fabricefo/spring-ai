@@ -36,9 +36,10 @@ async function loadAgent() {
     const data = await response.json();
     showItems('#skills', data.skills);
     showItems('#tools', data.tools);
+    document.querySelector('#model').textContent = data.model;
     document.querySelector('#memory').textContent = data.memory;
     document.querySelector('#availability').textContent = data.modelAvailable
-      ? 'Modèle configuré' : 'Chat indisponible : configurez OPENAI_API_KEY.';
+      ? 'Modèle configuré' : 'Chat indisponible : configurez GEMINI_API_KEY.';
   } catch (error) {
     document.querySelector('#availability').textContent = error.message;
   }

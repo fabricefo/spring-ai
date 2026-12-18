@@ -12,6 +12,7 @@ import org.springframework.ai.session.SessionService;
 import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.ai.tool.ToolCallback;
 import org.springframework.ai.tool.annotation.Tool;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ClassPathResource;
@@ -53,13 +54,14 @@ public class AgentConfiguration {
     }
 
     @Bean
-    AgentCatalog agentCatalog(List<SkillsTool.Skill> registeredSkills) {
+    AgentCatalog agentCatalog(List<SkillsTool.Skill> registeredSkills,
+                              @Value("${spring.ai.google.genai.chat.model}") String model) {
         var skills = registeredSkills.stream().map(skill -> new AgentCatalog.Item(
             skill.name(), String.valueOf(skill.frontMatter().get("description")))).toList();
         var tools = Arrays.stream(DemoTools.class.getDeclaredMethods())
             .filter(method -> method.isAnnotationPresent(Tool.class))
             .map(method -> new AgentCatalog.Item(method.getName(), method.getAnnotation(Tool.class).description()))
             .sorted(java.util.Comparator.comparing(AgentCatalog.Item::name)).toList();
-        return new AgentCatalog("spring-ai-demo", skills, tools, "Mémoire en session, en mémoire vive uniquement");
+        return new AgentCatalog("spring-ai-demo", model, skills, tools, "Mémoire en session, en mémoire vive uniquement");
     }
 }

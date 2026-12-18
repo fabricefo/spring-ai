@@ -10,7 +10,7 @@ public class AgentService {
     private final ChatClient client;
     private final boolean configured;
 
-    public AgentService(ChatClient client, @Value("${spring.ai.openai.api-key:}") String apiKey) {
+    public AgentService(ChatClient client, @Value("${GEMINI_API_KEY:missing-key}") String apiKey) {
         this.client = client;
         this.configured = !apiKey.isBlank() && !apiKey.equals("missing-key");
     }

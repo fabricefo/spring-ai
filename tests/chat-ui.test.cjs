@@ -17,14 +17,14 @@ function element() {
 
 test('a delayed reply cannot revive a conversation after reset', async () => {
   const nodes = Object.fromEntries(
-    ['#messages', '#chat-form', '#message', '#status', '#new-chat', '#skills', '#tools', '#memory', '#availability']
+    ['#messages', '#chat-form', '#message', '#status', '#new-chat', '#skills', '#tools', '#model', '#memory', '#availability']
       .map(selector => [selector, element()])
   );
   nodes['#chat-form'].button = element();
   const storage = new Map();
   let release;
   const fetch = url => url === '/api/agent'
-    ? Promise.resolve({ok: true, json: async () => ({skills: [], tools: [], memory: '', modelAvailable: true})})
+    ? Promise.resolve({ok: true, json: async () => ({skills: [], tools: [], model: 'gemini-2.5-flash', memory: '', modelAvailable: true})})
     : new Promise(resolve => { release = () => resolve({ok: true, json: async () => ({conversationId: 'old', reply: 'stale'})}); });
   const source = fs.readFileSync(path.join(__dirname, '../src/main/resources/static/app.js'), 'utf8');
   vm.runInNewContext(source, {
